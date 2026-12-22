@@ -1,32 +1,56 @@
-//String , Number , Boolean ,  Array , Object
-
-//String
+let age1 = 20;
 let name1 = "John";
-const idcard = "125";
 
-let age =30;
-let price= 99.99;
+let student1 = [{
+    age: 20,
+    name: "John",
+    grade: "A"
+}, {
+    age: 22,
+    name: "Jane",
+    grade: "B"
+}];
 
-let isActive = true;
-
-name1 = 'test'
-
-console.log(name1);
-console.log(idcard);
-
-let number1 = 1;
-let number2 = 1;
-
-let number3 = number1 + number2;
-console.log(number3);
-
-let number4 = 10;
-let number5 = 20;
-let condition = number4 > number5; // Boolean
-console.log(condition);
-
-if (number4 > number5) {
-    console.log("number4 มากกว่า number5");
-}else {
-    console.log("number4 น้อยกว่า number5");
+for (let i = 0; i < student1.length; i++) {
+    console.log(student1[i].age);
+    console.log(student1[i].name);
+    console.log(student1[i].grade);
 }
+
+student1.push({
+    age: 25,
+    name: "Mike",
+    grade: "C"
+});
+
+function calculateGrade(score) {
+    let grade;
+    if (score >= 90) {
+        grade = 'A';
+    } else if (score >= 80) {
+        grade = 'B';
+    } else if (score >= 70) {
+        grade = 'C';
+    } else if (score >= 60) {
+        grade = 'D';
+    } else {
+        grade = 'F';
+    }
+    return grade;
+}
+
+let score1 = 50;
+let grade1 = calculateGrade(score1);
+console.log(`Score: ${score1}, Grade: ${grade1}`);
+
+let score2 = [85, 92, 78, 65, 90];
+for (let i = 0; i < score2.length; i++) {
+    console.log('Score:', score2[i]);
+}
+score2.forEach((s) => {
+    console.log('Score:', s);
+});
+score2 = score2.map((s) => {
+    return s * 2;
+});
+console.log('Doubled Scores:', score2);
